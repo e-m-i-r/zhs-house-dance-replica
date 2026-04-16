@@ -3,6 +3,13 @@
  * If shell responsive utilities fail or cache mixes CSS, this prevents stacked duplicates.
  */
 
+/* Main nav: center links are desktop-only (same pattern as #user-nav) */
+@media (max-width: 1023px) {
+  #main-nav > div.shell-hidden.lg\:shell-flex {
+    display: none !important;
+  }
+}
+
 /* Notification: only one mail icon visible */
 @media (max-width: 1023px) {
   #notification_bell .desktop-bell {
