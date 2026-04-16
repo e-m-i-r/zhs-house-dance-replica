@@ -1,0 +1,35 @@
+/**
+ * Static GitHub Pages clone: enforce one visible nav / bell row.
+ * If shell responsive utilities fail or cache mixes CSS, this prevents stacked duplicates.
+ */
+
+/* Notification: only one mail icon visible */
+@media (max-width: 1023px) {
+  #notification_bell .desktop-bell {
+    display: none !important;
+  }
+}
+@media (min-width: 1024px) {
+  #notification_bell .mobile-bell {
+    display: none !important;
+  }
+}
+
+/* User nav: mobile toolbar vs desktop toolbar */
+@media (max-width: 1023px) {
+  #user-nav > div.shell-hidden.lg\:shell-flex {
+    display: none !important;
+  }
+}
+@media (min-width: 1024px) {
+  #user-nav > div.shell-flex.lg\:shell-hidden {
+    display: none !important;
+  }
+}
+
+/* Slide-over was meant for Alpine; without JS keep it fully gone */
+#user-nav [role="dialog"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
